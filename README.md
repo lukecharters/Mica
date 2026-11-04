@@ -25,7 +25,7 @@
 
 Mica (Mac admin Icon Creation App) is an app for Mac Admins to create icons for self service catalogues, user facing scripts and workflows, and anywhere else you can find a use for them.
 
-It pairs customisable SwiftUI elements with SF Symbols or imported graphics to enable you to quickly create visually consistent icons that look native on Apple platforms.
+It combines customisable SwiftUI elements with SF Symbols or imported graphics to enable you to quickly create visually consistent icons that look native on Apple platforms.
 
  ![Inventory update icon with checkmark badge](assets/images/examples/gearshape.arrow.trianglehead.2.clockwise.rotate.90-mica.png) | ![Trash icon with uninstall badge](assets/images/examples/trash-mica.png) | ![Multicolor weather symbol with gradient background](assets/images/examples/cloud.sun.rain.fill-mica.png)  | ![This looks familiar...](assets/images/examples/bubble.fill-mica.png) | ![Uh oh](assets/images/examples/questionmark.folder.fill-mica.png) | ![You wouldn't download a car](assets/images/examples/download.a.car.png) | ![Menu bar and dock icon with reset badge](assets/images/examples/menubar.dock.rectangle-mica.png) | 
 |---|---|---|---|---|---|---|
@@ -36,11 +36,9 @@ It pairs customisable SwiftUI elements with SF Symbols or imported graphics to e
 
 - **Icons from SF Symbols** - pick any SF Symbol and put it in a squircle, with many SwiftUI styling options to choose from. SF Symbols are not consistent in size, visual alignment, or built-in padding, so all 7000+ SF Symbols have been resized and aligned for improved visual consistency.
 
+- **CLI** - A companion command-line tool (`mica-cli`) produces identical output to the app, so you can script icon generation in CI or batch workflows. 
+
 - **Icons from your own images** - Don’t like SF Symbols or have a custom one you want to use? No worries, you can swap out the SF Symbol for any custom graphic.
-
-- **Extract app icons** - Need to grab an app icon? Just drag and drop it in. Did the developer neglect to add padding and shadow to the icon and now you have a big flat abomination marring the beauty of your self service catalogue? Well now you can add them back with two clicks. Also, you can extract icons with the bundled CLI tool, point it at an app to grab its icon or point it at `/Applications` to grab every icon, perfect for when you need to update your catalogue every time Apple redesigns them.
-
-- **Extract file icons** - Extracting icons isn’t limited to apps. Import any file type to extract its icon. Image file types import the image themselves.
 
 - **Badges** - overlay a second, smaller icon in any corner. Great for maintenance, repair, or uninstall scripts.
 
@@ -48,7 +46,13 @@ It pairs customisable SwiftUI elements with SF Symbols or imported graphics to e
 
 - **Self Service Previews** - Preview your icon at the exact sizes in common MDM self service apps so you know it looks right in the context of how your users will see it. If yours is missing, [let me know the size it displays at](../../wiki/Submit-An-MDM-Icon-Size) and I'll add it.
 
-- **CLI** - A companion command-line tool (`mica-cli`) produces identical output to the app, so you can script icon generation in CI or batch workflows. It can also extract existing icons from apps and files on disk.
+- **Extract app icons** - Need to grab an app icon? Just drag and drop it in or use `mica-cli extract` from your terminal.  
+Did the developer neglect to add padding and shadow to the icon and now you have a big flat abomination marring the beauty of your self service catalogue? Now you can add them back with two clicks.  
+
+- **Extract file icons** - Extracting icons isn’t limited to apps. Import any file type to extract its icon. Image file types import the image itself instead of the icon.
+
+- **Mass extract icons** - Recursive mode will extract every icon in a directory (it will only extract the top level by default). 
+Point it at `/Applications` to grab every app icon, perfect for when you need to update your whole self service catalogue because Apple has redesigned them again.
 
 - **JSON Import/Export** - Everything else is becoming declarative and now your icons can too. Save your design as JSON to reuse later in the app or with `mica-cli`.
 
@@ -57,8 +61,11 @@ It pairs customisable SwiftUI elements with SF Symbols or imported graphics to e
 
 ## Requirements
 
-- **macOS 15 Sequoia or later.**
-- Some features rely on newer APIs and require **macOS 26 Tahoe or later**: System generation mode (Liquid Glass icons) and gradient SF symbol rendering. Everything else works on macOS 15.
+macOS 15 Sequoia or later.
+
+Some features rely on newer APIs and require macOS 26 Tahoe or later: 
+  - Liquid Glass icons in System generation mode
+  - SF symbol gradient rendering.
 
 ## Installation
 
@@ -173,7 +180,7 @@ Distributed under the [Apache License, Version 2.0](./LICENSE).
 SF Symbols are subject to [Apple's licensing terms](https://developer.apple.com/support/terms/).
 
 ## Alternatives
-Mac Admins are awesome and love creating free tools for the community. If Mica doesn't fit your needs then here are some alternative icon tools.
+Mac Admins are awesome and love creating free tools for the community. If Mica doesn't fit your needs then here are some alternative icon tools:
 - SAP's [Icons](https://github.com/SAP/macOS-icon-generator)
 - Kitzy's [Icon Grabber](https://github.com/macadmins/icongrabber)
 - Adam Anklewicz's [SFIcons](https://github.com/aanklewicz/SFIcons)
